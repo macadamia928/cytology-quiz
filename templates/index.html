@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>クイズアプリ</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div id="app-container">
+
+        <!-- ===== メインメニュー画面 ===== -->
+        <div id="menu-screen" class="screen active">
+            <div class="menu-content">
+                <h1 class="logo-text">🔬 Cytology Quiz</h1>
+                <div id="category-selection-container">
+                    <label for="category-select">カテゴリ選択:</label>
+                    <select id="category-select"></select>
+                </div>
+                <div id="question-count-container">
+                    <label for="question-count">問題数:</label>
+                    <input type="number" id="question-count" min="1" value="10">
+                </div>
+                <button id="start-quiz-btn" class="btn-primary">クイズ開始</button>
+                 <button id="retake-wrong-btn" class="btn-secondary" style="display: none;">間違えた問題に再挑戦</button>
+            </div>
+        </div>
+
+        <!-- ===== クイズ画面 ===== -->
+        <div id="quiz-screen" class="screen">
+            <div id="quiz-header">
+                <span id="question-counter"></span>
+                <span id="current-accuracy"></span>
+                <button id="back-to-menu-btn">メニューに戻る</button>
+            </div>
+            <div id="progress-bar-container">
+                <div id="progress-bar"></div>
+            </div>
+            <div id="question-container">
+                <div id="question-text"></div>
+            </div>
+            <div id="options-container"></div>
+            <div id="feedback-container">
+                <div id="feedback-text"></div>
+                <div id="explanation-text"></div>
+                <button id="next-question-btn" class="btn-primary">次の問題へ</button>
+            </div>
+        </div>
+
+        <!-- ===== 結果画面 ===== -->
+        <div id="result-screen" class="screen">
+            <h1 class="result-title">クイズ終了！</h1>
+            <p id="score-text"></p>
+            <p id="accuracy-text"></p>
+            <div class="result-buttons">
+                <button id="restart-quiz-btn" class="btn-primary">メニューに戻る</button>
+                <button id="retake-wrong-results-btn" class="btn-secondary" style="display: none;">間違えた問題に再挑戦</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 効果音 -->
+    <audio id="correct-sound" src="/static/correct.mp3"></audio>
+    <audio id="incorrect-sound" src="/static/incorrect.mp3"></audio>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
